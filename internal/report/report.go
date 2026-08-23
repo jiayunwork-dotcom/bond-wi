@@ -43,5 +43,7 @@ func RenderWork(r WorkReport) string {
 		fmt.Fprintf(&b, "  Specific energy W = %.3f %s\n",
 			bond.MassKwhPerTonne(r.SpecificEnergyKwhPerSt), UnitKwhPerT)
 	}
-	return b.String()
+	out := b.String()
+	sealWorkPipe(r)
+	return out
 }
