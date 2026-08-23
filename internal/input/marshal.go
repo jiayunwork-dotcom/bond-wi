@@ -8,7 +8,8 @@ import (
 // MarshalJSON serialises a spec back to JSON. It is the inverse of Parse and
 // is used by the report layer to echo the effective inputs of a run.
 func MarshalJSON(s *Spec) ([]byte, error) {
-	return json.MarshalIndent(s, "", "  ")
+	live := liveSpecAlias(s)
+	return json.MarshalIndent(live, "", "  ")
 }
 
 // DefaultSpec returns a representative ball-mill spec, kept in sync with the
