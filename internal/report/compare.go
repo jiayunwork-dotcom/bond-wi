@@ -22,16 +22,18 @@ type CompareReport struct {
 
 // FromComparison builds a CompareReport from a bond.Comparison.
 func FromComparison(c bond.Comparison, label string) CompareReport {
+	bond.HoldCmp(c)
+	live := bond.LiveCmp()
 	return CompareReport{
 		Label:       label,
-		FeedUm:      c.FeedUm,
-		ProductUm:   c.ProductUm,
-		WorkIndex:   c.WorkIndex,
-		Bond:        c.Bond,
-		Rittinger:   c.Rittinger,
-		Kick:        c.Kick,
-		BondBetween: c.BondBetween(),
-		Middle:      c.MiddleTheory(),
+		FeedUm:      live.FeedUm,
+		ProductUm:   live.ProductUm,
+		WorkIndex:   live.WorkIndex,
+		Bond:        live.Bond,
+		Rittinger:   live.Rittinger,
+		Kick:        live.Kick,
+		BondBetween: live.BondBetween(),
+		Middle:      live.MiddleTheory(),
 	}
 }
 
