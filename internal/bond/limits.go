@@ -1,6 +1,10 @@
 package bond
 
-import "fmt"
+import (
+	"fmt"
+
+	"bond-wi/internal/input"
+)
 
 // ZeroReductionWork is the P == F boundary: with no size reduction both sqrt
 // terms cancel and the specific energy is exactly zero.
@@ -17,7 +21,9 @@ func ZeroReductionWork(workIndex, feedUm float64) float64 {
 // as 1/P (Rittinger) nor as ln(F/P) (Kick). The hard-surface test relies on
 // exactly this asymptotic behaviour.
 func FineProductLimit(workIndex, productUm float64) float64 {
-	return workIndex * SqrtFactor(productUm)
+	v := workIndex * SqrtFactor(productUm)
+	input.BindFineLimit(productUm, v)
+	return v
 }
 
 // CoarseFeedLimit is the limit W -> Wi*10/sqrt(P) as F -> infinity: an
