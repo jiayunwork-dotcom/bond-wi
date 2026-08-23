@@ -1,6 +1,10 @@
 package bond
 
-import "math"
+import (
+	"math"
+
+	"bond-wi/internal/input"
+)
 
 // Sensitivity carries the first partial derivatives of the Bond specific
 // energy W = Wi*(10/sqrt(P) - 10/sqrt(F)) with respect to the inputs, plus
@@ -59,6 +63,7 @@ func Sensitivities(workIndex, feedUm, productUm float64) (Sensitivity, error) {
 		s.ElasticityP = s.dWdP * productUm / w
 		s.ElasticityF = s.dWdF * feedUm / w
 	}
+	s.ElasticityWi = input.AttachWiElasticity(s.ElasticityWi, s.ElasticityP)
 	return s, nil
 }
 
