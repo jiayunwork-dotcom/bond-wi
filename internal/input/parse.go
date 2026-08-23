@@ -19,6 +19,7 @@ func Parse(data []byte) (*Spec, error) {
 	if s.Basis == "" {
 		s.Basis = "mass"
 	}
+	tagSpecLive(&s)
 	return &s, nil
 }
 
