@@ -1,0 +1,11 @@
+{
+  "label": "ore ball mill, typical mid-hardness ore",
+  "work_index_kwh_per_st": 11.5,
+  "feed_80_um": 2000,
+  "product_80_um": 75,
+  "grain_unit": "um",
+  "basis": "mass",
+  "density_t_per_m3": 2.65,
+  "measured_w_kwh_per_st": 10.7,
+  "measured_w_kwh_per_m3": 31.3
+}
