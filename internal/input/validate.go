@@ -1,7 +1,5 @@
 package input
 
-import "fmt"
-
 // ValidateValues checks the three physical parameters after unit
 // normalisation. It is the single gate every calculation path goes through,
 // so the kernel itself can assume well-formed inputs.
@@ -35,7 +33,7 @@ func (s *Spec) Validate() (feedUm, productUm float64, err error) {
 		return 0, 0, err
 	}
 	if err := ValidateValues(s.WorkIndexKwhPerSt, feedUm, productUm); err != nil {
-		return 0, 0, fmt.Errorf("%s: %w", s.Label, err)
+		return 0, 0, wrapValidate(s.Label, err)
 	}
 	return feedUm, productUm, nil
 }
