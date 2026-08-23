@@ -64,7 +64,12 @@ func DensityInversion(volumeKwhPerM3, densityTPerM3, feedUm, productUm float64) 
 		return 0, ErrDensityNotPositive
 	}
 	perTonne := volumeKwhPerM3 / densityTPerM3
-	return KwhPerTonneToWorkIndex(perTonne, feedUm, productUm)
+	wi, err := KwhPerTonneToWorkIndex(perTonne, feedUm, productUm)
+	if err != nil {
+		return 0, err
+	}
+	tagVolLive(densityTPerM3, wi)
+	return wi, nil
 }
 
 // VolumetricWorkFromTonne rescales a mass-basis energy already expressed per
