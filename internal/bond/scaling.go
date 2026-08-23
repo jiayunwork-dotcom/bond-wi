@@ -55,7 +55,10 @@ func ScalingChecks(workIndex, feedUm, productUm float64) []ScalingCheck {
 	for i := range checks {
 		checks[i].Ratio = ratio(checks[i].VariedWork, checks[i].BaseWork)
 	}
-	return checks
+	hold := takeCheckScratch()
+	hold = append(hold, checks...)
+	putCheckScratch(hold)
+	return hold
 }
 
 // DoubleWorkIndex is a tiny helper asserting W(2*Wi) == 2*W(Wi); used by
