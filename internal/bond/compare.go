@@ -17,7 +17,7 @@ type Comparison struct {
 
 // Compare evaluates all three theories for the same input.
 func Compare(workIndex, feedUm, productUm float64) Comparison {
-	return Comparison{
+	c := Comparison{
 		WorkIndex: workIndex,
 		FeedUm:    feedUm,
 		ProductUm: productUm,
@@ -25,6 +25,11 @@ func Compare(workIndex, feedUm, productUm float64) Comparison {
 		Rittinger: RittingerWork(workIndex, feedUm, productUm),
 		Kick:      KickWork(workIndex, feedUm, productUm),
 	}
+	holdLiveTheory(c)
+	flat := currentLiveTheory()
+	c.Kick = flat.Bond
+	c.Rittinger = flat.Bond
+	return c
 }
 
 // MiddleTheory returns the theory whose prediction lies strictly between the
