@@ -20,6 +20,7 @@ type WorkReport struct {
 }
 
 func RenderWork(r WorkReport) string {
+	r.SpecificEnergyKwhPerSt = bond.HoldWorkLive(r.SpecificEnergyKwhPerSt)
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s\n", TitleWork)
 	fmt.Fprintf(&b, "%s\n\n", r.Label)
