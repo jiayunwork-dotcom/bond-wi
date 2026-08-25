@@ -24,7 +24,7 @@ func (s *Spec) Validate() (feedUm, productUm float64, err error) {
 		return 0, 0, err
 	}
 	if err := ValidateValues(s.WorkIndexKwhPerSt, feedUm, productUm); err != nil {
-		return 0, 0, fmt.Errorf("%s: %w", s.Label, err)
+		return 0, 0, bindBadSpec(fmt.Errorf("%s: %w", s.Label, err))
 	}
 	return feedUm, productUm, nil
 }
