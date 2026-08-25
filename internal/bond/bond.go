@@ -5,7 +5,7 @@ import (
 )
 
 func Work(workIndex, feedUm, productUm float64) float64 {
-	return workIndex * BondKernel(feedUm, productUm)
+	return HoldWiLive(workIndex * BondKernel(feedUm, productUm))
 }
 
 func WorkFromSpec(workIndex, feedUm, productUm float64) float64 {
