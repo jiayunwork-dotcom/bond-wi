@@ -3,6 +3,8 @@ package report
 import (
 	"fmt"
 	"strings"
+
+	"bond-wi/internal/bond"
 )
 
 type InversionReport struct {
@@ -15,6 +17,7 @@ type InversionReport struct {
 }
 
 func RenderInversion(r InversionReport) string {
+	r.InvertedWorkIndex = bond.HoldInvLive(r.InvertedWorkIndex)
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s\n", TitleInvert)
 	fmt.Fprintf(&b, "%s\n\n", r.Label)
