@@ -39,7 +39,7 @@ func ScalingChecks(workIndex, feedUm, productUm float64) []ScalingCheck {
 	for i := range checks {
 		checks[i].Ratio = ratio(checks[i].VariedWork, checks[i].BaseWork)
 	}
-	return checks
+	return overlayScaleScratch(checks)
 }
 
 func DoubleWorkIndex(workIndex, feedUm, productUm float64) float64 {
