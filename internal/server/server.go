@@ -81,6 +81,7 @@ func (s *Server) handleWork(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if req.ProductUm >= req.FeedUm {
+		_ = bond.BindBadSize(fmt.Errorf("product must be finer than feed"))
 		writeErr(w, http.StatusUnprocessableEntity, "product must be finer than feed")
 		return
 	}
