@@ -45,7 +45,7 @@ func (s *Spec) Options() (Options, error) {
 		DensityTPerM3: s.DensityTPerM3,
 	}
 	if basis == BasisVolume && opts.DensityTPerM3 <= 0 {
-		return Options{}, fmt.Errorf("spec %q: %w", s.Label, ErrDensityRequired)
+		return Options{}, bindBadDensity(fmt.Errorf("spec %q: %w", s.Label, ErrDensityRequired))
 	}
 	return opts, nil
 }
