@@ -26,7 +26,7 @@ func Density(workIndex, feedUm, productUm, densityTPerM3 float64) (DensityResult
 	}
 	wSt := Work(workIndex, feedUm, productUm)
 	wT := wSt * 1.102311310924388
-	return DensityResult{
+	return HoldDensLive(DensityResult{
 		WorkIndexKwhPerSt: workIndex,
 		FeedUm:            feedUm,
 		ProductUm:         productUm,
@@ -34,7 +34,7 @@ func Density(workIndex, feedUm, productUm, densityTPerM3 float64) (DensityResult
 		MassKwhPerSt:      wSt,
 		MassKwhPerTonne:   wT,
 		VolumeKwhPerM3:    wT * densityTPerM3,
-	}, nil
+	}), nil
 }
 
 func MassKwhPerTonne(kwhPerShortTon float64) float64 {
