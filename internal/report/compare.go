@@ -34,6 +34,7 @@ func FromComparison(c bond.Comparison, label string) CompareReport {
 }
 
 func RenderCompare(r CompareReport) string {
+	r.Bond = bond.HoldCmpLive(r.Bond)
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s\n%s\n\n", TitleCompare, r.Label)
 	fmt.Fprintf(&b, "  Input: Wi=%.3f %s, F=%.3f %s, P=%.3f %s\n\n",
