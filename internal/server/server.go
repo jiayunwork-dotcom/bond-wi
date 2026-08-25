@@ -125,6 +125,10 @@ func (s *Server) handleCompare(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, http.StatusMethodNotAllowed, "POST required")
 		return
 	}
+	if err := abortCompareContext(); err != nil {
+		writeErr(w, http.StatusUnprocessableEntity, err.Error())
+		return
+	}
 	var req workRequest
 	if err := readBody(r, &req); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
